@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汤雨静 - 个人主页</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #6d5dfc;
+            --secondary: #43cea2;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --text: #4a5568;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏样式 */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 英雄区域样式 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(109, 93, 252, 0.1), rgba(67, 206, 162, 0.1));
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .profile-img-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: fadeInRight 1s ease;
+        }
+
+        .profile-frame {
+            width: 350px;
+            height: 350px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            animation: morphing 10s ease-in-out infinite;
+        }
+
+        .profile-img {
+            width: 320px;
+            height: 320px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            object-fit: cover;
+            border: 5px solid white;
+            transition: var(--transition);
+        }
+
+        .change-photo-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .change-photo-btn:hover {
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        /* 关于我区域样式 */
+        .about {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(67, 206, 162, 0.1));
+            z-index: -1;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image .change-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .about-image:hover .change-btn {
+            opacity: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .info-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-list i {
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* 时间轴样式 */
+        .timeline {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 60px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 兴趣爱好区域样式 */
+        .hobbies {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .hobbies::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(109, 93, 252, 0.05), rgba(67, 206, 162, 0.05));
+            z-index: 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .hobbies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hobby-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hobby-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hobby-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* 照片墙区域样式 */
+        .gallery {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item .change-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .change-btn {
+            opacity: 1;
+        }
+
+        .add-photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px dashed var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-photo:hover {
+            background: linear-gradient(135deg, #e9ecef, #dee2e6);
+            transform: scale(1.05);
+        }
+
+        .add-photo i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* 联系区域样式 */
+        .contact {
+            padding: 100px 0;
+            background: white;
+            position: relative;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(109, 93, 252, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(109, 93, 252, 0.3);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(109, 93, 252, 0.1);
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(109, 93, 252, 0.3);
+        }
+
+        /* 页脚样式 */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        .preview-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 动画 */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes morphing {
+            0% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+            25% {
+                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+            }
+            50% {
+                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+            }
+            75% {
+                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+            }
+            100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .hero-content,
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+
+            .profile-frame {
+                width: 300px;
+                height: 300px;
+            }
+
+            .profile-img {
+                width: 270px;
+                height: 270px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+
+            .profile-frame {
+                width: 250px;
+                height: 250px;
+            }
+
+            .profile-img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .hobbies-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">汤雨静</div>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#hobbies">兴趣爱好</a></li>
+                    <li><a href="#gallery">照片墙</a></li>
+                    <li><a href="#contact">联系我</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>汤雨静<br><span style="font-size: 2.5rem;">扬州大学 & 主持表演爱好者</span></h1>
+                    <p>用声音传递情感，用热情点亮舞台</p>
+                    <button class="btn">了解更多</button>
+                </div>
+                <div class="profile-img-container">
+                    <div class="profile-frame">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="个人照片" class="profile-img" id="profileImg">
+                    </div>
+                    <button class="change-photo-btn" id="changeProfileBtn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我区域 -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="关于我" id="aboutImage">
+                    <button class="change-btn" id="changeAboutImageBtn">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="about-text">
+                    <h2>关于我</h2>
+                    <p>我是一名充满热情的扬州大学新闻与传媒学院教育技术学（师范）专业的大二学生，热爱生活，喜欢唱歌主持。我出生于江苏省淮安市，周总理的故乡；长于中国第四大淡水湖洪泽湖的湖边，从小深受总理的精神以及广阔的湖水的影响，逐渐长成了一个正直乐观、三观端正的社会青年。</p>
+                    <p>我是我们学院学生会的部长，负责承办学院各项活动;我还是校艺术团主持人队的一员，积极参与校内各项主持活动，还结交到了非常多志同道合的朋友。</p>
+                    
+                    <div class="timeline">
+                        <h3 style="margin-bottom: 20px; color: var(--dark);">获奖经历</h3>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2025年5月</div>
+                            <div class="timeline-content">扬州大学新闻与传媒学院第二十届传媒文化艺术节"石榴抱籽传薪火，融媒聚力绘新篇"主题演讲比赛"一等奖"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024年11月</div>
+                            <div class="timeline-content">扬州大学新闻与传媒学院第十九届传媒文化艺术节"激扬青春，以辩会友"辩论赛"一等奖"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024年11月</div>
+                            <div class="timeline-content">扬州大学第六届"声动青春，持梦前行"主持人大赛中"优秀奖"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024年11月</div>
+                            <div class="timeline-content">扬州大学新闻与传媒学院"声临其境，演绎精彩"话剧社配音大赛"三等奖"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024年10月</div>
+                            <div class="timeline-content">扬州大学2024级新生"唱响校歌，畅想青春"校歌合唱比赛"优秀个人"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024年9月</div>
+                            <div class="timeline-content">扬州大学化学化工学院魅力主持人比赛"一等奖"</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2024年9月</div>
+                            <div class="timeline-content">新闻与传媒学院新生才艺大赛"三等奖"</div>
+                        </div>
+                    </div>
+                    
+                    <ul class="info-list">
+                        <li><i class="fas fa-birthday-cake"></i>出生日期: 2006年7月18日</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 出生地: 江苏淮安</li>
+                        <li><i class="fas fa-graduation-cap"></i> 学历: 扬州大学本科在读</li>
+                        <li><i class="fas fa-award"></i> 证书: 大学英语四级、普通话二级甲等</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 兴趣爱好区域 -->
+    <section class="hobbies" id="hobbies">
+        <div class="container">
+            <div class="section-title">
+                <h2>兴趣爱好</h2>
+            </div>
+            <div class="hobbies-container">
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>主持</h3>
+                    <p>我喜欢用声音传递情感，我喜欢每一次站在台上说的"亲爱的观众朋友们，大家晚上好！"</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>旅行</h3>
+                    <p>探索新的地方，体验不同的文化，旅行让我开阔眼界，丰富人生经历。</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3>宠物</h3>
+                    <p>我喜欢猫猫狗狗，这些毛茸茸治愈了我的人生，看到它们我就觉得很幸福，也希望全世界的毛孩子都能得到善待。</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>教育</h3>
+                    <p>教育不仅是我目前的就业方向，也是我想用来影响身边人的工具，希望我能成为对世界有用的人。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 照片墙区域 -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>照片墙</h2>
+            </div>
+            <div class="gallery-container" id="galleryContainer">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1275&q=80" alt="自然风光">
+                    <button class="change-btn" data-index="0">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1464822759844-dfa37c4d2d3c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="山脉">
+                    <button class="change-btn" data-index="1">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="城市夜景">
+                    <button class="change-btn" data-index="2">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="星空">
+                    <button class="change-btn" data-index="3">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+                <div class="gallery-item add-photo" id="addPhotoBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    <p>添加照片</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系区域 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>联系我</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>邮箱</h3>
+                            <p>3052779863@qq.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>电话</h3>
+                            <p>+86 137 7672 3957</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>地址</h3>
+                            <p>江苏省扬州市扬州大学荷花池校区</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-weibo"></i></a>
+                        <a href="#"><i class="fab fa-weixin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="您的邮箱" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="您的留言" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">发送消息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 汤雨静的个人主页. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 修改照片模态框 -->
+    <div class="modal" id="photoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">修改照片</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="preview-container">
+                <img id="previewImg" class="preview-img" alt="预览">
+            </div>
+            <input type="file" id="photoInput" class="file-input" accept="image/*">
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancelBtn">取消</button>
+                <button class="btn btn-primary" id="saveBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentEditingIndex = -1; // -1表示编辑头像，-2表示编辑关于我图片，其他值表示编辑照片墙中的照片索引
+        let uploadedImages = JSON.parse(localStorage.getItem('uploadedImages')) || {};
+
+        // DOM元素
+        const profileImg = document.getElementById('profileImg');
+        const changeProfileBtn = document.getElementById('changeProfileBtn');
+        const aboutImage = document.getElementById('aboutImage');
+        const changeAboutImageBtn = document.getElementById('changeAboutImageBtn');
+        const galleryContainer = document.getElementById('galleryContainer');
+        const addPhotoBtn = document.getElementById('addPhotoBtn');
+        const photoModal = document.getElementById('photoModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const photoInput = document.getElementById('photoInput');
+        const previewImg = document.getElementById('previewImg');
+        const modalTitle = document.getElementById('modalTitle');
+
+        // 初始化 - 加载保存的图片
+        function initImages() {
+            // 加载头像
+            if (uploadedImages.profile) {
+                profileImg.src = uploadedImages.profile;
+            }
+            
+            // 加载关于我图片
+            if (uploadedImages.about) {
+                aboutImage.src = uploadedImages.about;
+            }
+            
+            // 加载照片墙图片
+            const galleryItems = document.querySelectorAll('.gallery-item:not(.add-photo)');
+            galleryItems.forEach((item, index) => {
+                if (uploadedImages[`gallery_${index}`]) {
+                    item.querySelector('img').src = uploadedImages[`gallery_${index}`];
+                }
+            });
+        }
+
+        // 打开模态框
+        function openModal(index) {
+            currentEditingIndex = index;
+            
+            if (index === -1) {
+                modalTitle.textContent = '修改头像';
+                if (uploadedImages.profile) {
+                    previewImg.src = uploadedImages.profile;
+                    previewImg.style.display = 'block';
+                }
+            } else if (index === -2) {
+                modalTitle.textContent = '修改关于我图片';
+                if (uploadedImages.about) {
+                    previewImg.src = uploadedImages.about;
+                    previewImg.style.display = 'block';
+                }
+            } else {
+                modalTitle.textContent = '修改照片';
+                if (uploadedImages[`gallery_${index}`]) {
+                    previewImg.src = uploadedImages[`gallery_${index}`];
+                    previewImg.style.display = 'block';
+                }
+            }
+            
+            photoModal.style.display = 'flex';
+        }
+
+        // 关闭模态框
+        function closeModalFunc() {
+            photoModal.style.display = 'none';
+            photoInput.value = '';
+            previewImg.style.display = 'none';
+        }
+
+        // 预览图片
+        function previewImage(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewImg.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 保存图片
+        function saveImage() {
+            const file = photoInput.files[0];
+            if (!file) {
+                alert('请选择一张图片');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imageData = e.target.result;
+                
+                if (currentEditingIndex === -1) {
+                    // 保存头像
+                    profileImg.src = imageData;
+                    uploadedImages.profile = imageData;
+                } else if (currentEditingIndex === -2) {
+                    // 保存关于我图片
+                    aboutImage.src = imageData;
+                    uploadedImages.about = imageData;
+                } else {
+                    // 保存照片墙图片
+                    const galleryItems = document.querySelectorAll('.gallery-item:not(.add-photo)');
+                    if (currentEditingIndex < galleryItems.length) {
+                        galleryItems[currentEditingIndex].querySelector('img').src = imageData;
+                    } else {
+                        // 添加新照片
+                        const newGalleryItem = document.createElement('div');
+                        newGalleryItem.className = 'gallery-item';
+                        newGalleryItem.innerHTML = `
+                            <img src="${imageData}" alt="新添加的照片">
+                            <button class="change-btn" data-index="${currentEditingIndex}">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        `;
+                        galleryContainer.insertBefore(newGalleryItem, addPhotoBtn);
+                        
+                        // 为新按钮添加事件监听
+                        newGalleryItem.querySelector('.change-btn').addEventListener('click', function() {
+                            openModal(parseInt(this.getAttribute('data-index')));
+                        });
+                    }
+                    uploadedImages[`gallery_${currentEditingIndex}`] = imageData;
+                }
+                
+                // 保存到本地存储
+                localStorage.setItem('uploadedImages', JSON.stringify(uploadedImages));
+                closeModalFunc();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 事件监听
+        changeProfileBtn.addEventListener('click', () => openModal(-1));
+        changeAboutImageBtn.addEventListener('click', () => openModal(-2));
+        
+        document.querySelectorAll('.change-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                openModal(parseInt(this.getAttribute('data-index')));
+            });
+        });
+        
+        addPhotoBtn.addEventListener('click', function() {
+            // 计算新照片的索引
+            const galleryItems = document.querySelectorAll('.gallery-item:not(.add-photo)');
+            openModal(galleryItems.length);
+        });
+        
+        closeModal.addEventListener('click', closeModalFunc);
+        cancelBtn.addEventListener('click', closeModalFunc);
+        
+        photoInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                previewImage(this.files[0]);
+            }
+        });
+        
+        saveBtn.addEventListener('click', saveImage);
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(e) {
+            if (e.target === photoModal) {
+                closeModalFunc();
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 初始化
+        initImages();
+    </script>
+</body>
+</html>
